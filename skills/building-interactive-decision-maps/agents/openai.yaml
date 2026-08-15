@@ -1,0 +1,4 @@
+interface:
+  display_name: "交互决策图搭建"
+  short_description: "搭建并持续维护本地交互决策图、节点想法收件箱与文档同步"
+  default_prompt: "使用 $building-interactive-decision-maps 为当前项目搭建一张可持续维护的本地交互决策图。"

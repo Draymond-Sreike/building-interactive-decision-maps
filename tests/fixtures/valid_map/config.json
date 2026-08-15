@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "map_slug": "product-release",
+  "display": {"title": "产品发布方案决策图", "language": "zh-CN"},
+  "paths": {"decisions": "decisions.json", "ideas": "ideas.json"},
+  "documents": [{"path": "docs/product-plan.md", "role": "primary"}],
+  "scan_paths": ["generated.py"],
+  "statuses": [
+    {"id": "confirmed", "visual_group": "confirmed", "label": "已确认"},
+    {"id": "open", "visual_group": "open", "label": "待讨论"},
+    {"id": "superseded", "visual_group": "superseded", "label": "已替代"}
+  ],
+  "runtime": {"poll_ms": 1000, "idle_timeout_s": 3600},
+  "ideas": {"max_chars": 4000, "max_request_bytes": 16384},
+  "assets": {
+    "d3": {
+      "path": "assets/d3.v7.9.0.min.js",
+      "license": "assets/d3.LICENSE",
+      "version": "7.9.0",
+      "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"
+    }
+  }
+}

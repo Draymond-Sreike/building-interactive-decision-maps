@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "updated_at": "2026-08-13T09:00:00+08:00",
+  "ideas": [
+    {
+      "id": "idea-1",
+      "node_id": "product.launch.channel",
+      "content": "建议优先验证自有渠道。",
+      "content_revision": 1,
+      "content_sha256": "e867a9b058c16cb817678d1b9ff58fccd7684313bed714b748926ada2445b292",
+      "status": "unread_by_ai",
+      "created_at": "2026-08-13T09:00:00+08:00",
+      "updated_at": "2026-08-13T09:00:00+08:00",
+      "processed_at": null,
+      "read_receipts": [],
+      "history": [],
+      "linked_decision_ids": []
+    }
+  ]
+}

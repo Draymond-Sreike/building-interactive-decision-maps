@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "updated_at": "2026-08-13T09:00:00+08:00",
+  "focus_node_id": "product",
+  "nodes": [
+    {
+      "id": "product",
+      "kind": "root",
+      "parent_id": null,
+      "title": "产品发布",
+      "status": "open",
+      "summary": "产品发布方案待讨论。",
+      "options": [],
+      "selected": null,
+      "source": {"path": "docs/product-plan.md", "section": "概览"},
+      "dependencies": [],
+      "history": [],
+      "markdown_refs": [],
+      "updated_at": "2026-08-13T09:00:00+08:00"
+    },
+    {
+      "id": "product.launch.channel",
+      "kind": "decision",
+      "parent_id": "product",
+      "title": "首发渠道",
+      "status": "confirmed",
+      "summary": "明确结论：先在自有渠道发布。",
+      "options": ["自有渠道", "合作渠道"],
+      "selected": "自有渠道",
+      "source": {"path": "docs/product-plan.md", "section": "发布渠道"},
+      "dependencies": [],
+      "history": [],
+      "markdown_refs": [{"document": "docs/product-plan.md"}],
+      "updated_at": "2026-08-13T09:00:00+08:00"
+    }
+  ]
+}
