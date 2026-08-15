@@ -1,0 +1,17 @@
+:root {
+  --dm-canvas: #010102;
+  --dm-surface-1: #0f1011;
+  --dm-surface-2: #141516;
+  --dm-surface-hover: #18191a;
+  --dm-hairline: #23252a;
+  --dm-hairline-strong: #34343a;
+  --dm-text: #f7f8f8;
+  --dm-text-muted: #d0d6e0;
+  --dm-text-subtle: #8a8f98;
+  --dm-focus: #5e6ad2;
+  --dm-confirmed: #27a644;
+  --dm-open: #d58a2a;
+  --dm-superseded: #8a8f98;
+}
+body { background: var(--dm-canvas); }
+@media (max-width: 900px) { .workspace { display: block; } }

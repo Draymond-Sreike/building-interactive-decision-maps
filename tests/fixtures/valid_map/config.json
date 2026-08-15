@@ -3,6 +3,7 @@
   "map_slug": "product-release",
   "display": {"title": "产品发布方案决策图", "language": "zh-CN"},
   "paths": {"decisions": "decisions.json", "ideas": "ideas.json"},
+  "visual": {"index": "web/index.html", "styles": "web/styles.css", "app": "web/app.js"},
   "documents": [{"path": "docs/product-plan.md", "role": "primary"}],
   "scan_paths": ["generated.py"],
   "statuses": [

@@ -16,7 +16,7 @@ This Skill teaches Codex to build a project-local tool with three separate data 
 - **Node ideas** are plain-text notes that users can leave for a later Codex discussion.
 - **Linked Markdown** is updated only inside stable markers rather than by rewriting entire documents.
 
-This is a workflow Skill, not a fixed business dataset or a universal prebuilt web template. Codex first studies the target project, asks the user to approve the tracked nodes, and then creates a self-contained tool that follows the contracts in this Skill.
+This is not a fixed business dataset or a complete application that runs without project setup. The Skill includes one unified dark card-based visual shell; Codex first studies the target project, asks the user to approve the tracked nodes, and then creates a self-contained tool from that shell and the safety contracts.
 
 ## Screenshots
 
@@ -27,6 +27,7 @@ This is a workflow Skill, not a fixed business dataset or a universal prebuilt w
 ## Highlights
 
 - Visual states for `confirmed`, `open`, and `superseded` decisions.
+- One default visual language: near-black canvas, layered charcoal panels, rectangular card nodes, and a restrained lavender focus accent.
 - Filtering, collapse/expand, selection, zoom, pan, and reset-view controls.
 - A plain-text idea inbox for every node, with unread, read, processed, and withdrawn evidence.
 - Revision, SHA-256, compare-and-swap, and recoverable transaction safeguards.
@@ -114,6 +115,7 @@ target-project/
 ├── skills/building-interactive-decision-maps/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
+│   ├── assets/decision-map-shell/
 │   ├── references/
 │   └── scripts/
 └── tests/

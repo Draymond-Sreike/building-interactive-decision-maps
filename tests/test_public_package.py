@@ -17,6 +17,7 @@ REFERENCES = {
     "neutral-example.md",
     "project-architecture.md",
     "testing-and-browser-acceptance.md",
+    "visual-design-contract.md",
 }
 
 
@@ -37,6 +38,8 @@ class PublicPackageTests(unittest.TestCase):
         self.assertTrue((SKILL / "SKILL.md").is_file())
         self.assertTrue((SKILL / "agents" / "openai.yaml").is_file())
         self.assertEqual(REFERENCES, {p.name for p in (SKILL / "references").glob("*.md")})
+        shell = SKILL / "assets" / "decision-map-shell"
+        self.assertEqual({"index.html", "styles.css", "app.js"}, {p.name for p in shell.glob("*") if p.is_file()})
 
     def test_frontmatter_and_direct_reference_routing(self) -> None:
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
@@ -58,7 +61,7 @@ class PublicPackageTests(unittest.TestCase):
 
     def test_public_tree_contains_no_private_absolute_paths(self) -> None:
         absolute_windows_user_path = re.compile(r"[A-Za-z]:[\\/](?:Users|Documents)[\\/]", re.IGNORECASE)
-        text_suffixes = {".md", ".py", ".yaml", ".yml", ".json", ".txt", ".js"}
+        text_suffixes = {".md", ".py", ".yaml", ".yml", ".json", ".txt", ".js", ".css", ".html"}
         forbidden_fragments = (
             ".super" + "powers",
             "chapter" + "4_decision_map",
@@ -75,6 +78,19 @@ class PublicPackageTests(unittest.TestCase):
             self.assertIsNone(absolute_windows_user_path.search(text), path)
             for fragment in forbidden_fragments:
                 self.assertNotIn(fragment, text, path)
+
+    def test_visual_shell_uses_the_unified_dark_card_contract(self) -> None:
+        shell = SKILL / "assets" / "decision-map-shell"
+        styles = (shell / "styles.css").read_text(encoding="utf-8")
+        index = (shell / "index.html").read_text(encoding="utf-8")
+        app = (shell / "app.js").read_text(encoding="utf-8")
+        for fragment in ("--dm-canvas: #010102", "--dm-surface-1: #0f1011", "--dm-focus: #5e6ad2", "@media (max-width: 900px)"):
+            self.assertIn(fragment, styles)
+        self.assertIn("[hidden] { display: none !important; }", styles)
+        for fragment in ('class="topbar"', 'class="toolbar"', 'class="workspace"', 'class="detail-panel"', 'class="legend"'):
+            self.assertIn(fragment, index)
+        self.assertIn("append('rect')", app)
+        self.assertIn("node-body", app)
 
     def test_static_auditor_accepts_neutral_fixture_without_writing(self) -> None:
         auditor = load_module("public_audit_generated_map", SKILL / "scripts" / "audit_generated_map.py")

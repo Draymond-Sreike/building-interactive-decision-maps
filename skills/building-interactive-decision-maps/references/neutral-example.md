@@ -10,6 +10,7 @@
   "map_slug": "product-release",
   "display": {"title": "产品发布方案决策图", "language": "zh-CN"},
   "paths": {"decisions": "decisions.json", "ideas": "ideas.json"},
+  "visual": {"index": "web/index.html", "styles": "web/styles.css", "app": "web/app.js"},
   "documents": [{"path": "docs/product-plan.md", "role": "primary"}],
   "scan_paths": ["runtime/map_server.py", "web/app.js", "web/index.html"],
   "assets": {"d3": {"path": "assets/d3.v7.9.0.min.js", "license": "assets/d3.LICENSE", "version": "7.9.0", "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"}},
@@ -22,6 +23,8 @@
   "ideas": {"max_chars": 4000, "max_request_bytes": 16384}
 }
 ```
+
+页面必须从 `assets/decision-map-shell/` 复制统一深色视觉骨架，再把标题和 API 数据适配为本主题；不要把示例改成浅色圆点关系图。
 
 ## 正式决策节点
 

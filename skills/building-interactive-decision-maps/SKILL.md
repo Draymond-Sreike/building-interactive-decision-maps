@@ -23,12 +23,13 @@ description: Use when a project needs a local interactive decision map, a node-l
 
 1. 明确项目根、每张图的 `map_slug`、主题、标题、关联 Markdown 及文档角色；多图必须逐图区分。
 2. 读取 [项目架构](references/project-architecture.md)，按其中固定本地技术栈和等价职责边界设计独立工具；不得复制、读取或运行时依赖任何无关仓库。
-3. 读取 [决策与想法合同](references/decision-and-idea-contracts.md)，从来源文档形成带来源的候选台账，区分 `confirmed`、`open`、`superseded` 和无法判断项。
-4. 请用户逐项批准全部初始跟踪节点。批准 `open` 节点只表示“跟踪这个问题”，不表示确认其答案；未经明确批准的候选不得进入正式台账。
-5. 读取 [生命周期与 Markdown 同步](references/lifecycle-and-markdown-sync.md)，实现两阶段流程、稳定标记、项目注册表和最近作用域的维护区块。
-6. 读取 [本地安全与并发](references/local-security-and-concurrency.md)，实现 loopback 服务、正式决策 HTTP 只读、想法窄写、CAS、安全替换和可恢复事务。
-7. 搭建 Python 3.10+、原生 HTML/CSS/JavaScript、本地 D3 7.9.0、JSON 双台账、Markdown 同步、Windows 启动入口和 macOS/Linux CLI。不要加入 CDN、数据库、Web 框架、构建链、嵌入式 AI、API Key、LAN/公网模式或宽泛文件/进程操作。
-8. 读取 [测试与浏览器验收](references/testing-and-browser-acceptance.md)，先运行确定性测试，再完成真实浏览器验收。需要具体数据形状时读取 [中性示例](references/neutral-example.md)，只借用合同，不复制业务内容。
+3. 读取 [统一视觉设计合同](references/visual-design-contract.md)，从 `assets/decision-map-shell/` 复制唯一通用深色页面骨架，只替换项目标题、文本和数据适配，不自行改成其他风格。
+4. 读取 [决策与想法合同](references/decision-and-idea-contracts.md)，从来源文档形成带来源的候选台账，区分 `confirmed`、`open`、`superseded` 和无法判断项。
+5. 请用户逐项批准全部初始跟踪节点。批准 `open` 节点只表示“跟踪这个问题”，不表示确认其答案；未经明确批准的候选不得进入正式台账。
+6. 读取 [生命周期与 Markdown 同步](references/lifecycle-and-markdown-sync.md)，实现两阶段流程、稳定标记、项目注册表和最近作用域的维护区块。
+7. 读取 [本地安全与并发](references/local-security-and-concurrency.md)，实现 loopback 服务、正式决策 HTTP 只读、想法窄写、CAS、安全替换和可恢复事务。
+8. 搭建 Python 3.10+、原生 HTML/CSS/JavaScript、本地 D3 7.9.0、JSON 双台账、Markdown 同步、Windows 启动入口和 macOS/Linux CLI。不要加入 CDN、数据库、Web 框架、构建链、嵌入式 AI、API Key、LAN/公网模式或宽泛文件/进程操作。
+9. 读取 [测试与浏览器验收](references/testing-and-browser-acceptance.md)，先运行确定性测试，再完成真实浏览器验收。需要具体数据形状时读取 [中性示例](references/neutral-example.md)，只借用合同，不复制业务内容。
 
 ## 后续维护
 
@@ -41,7 +42,7 @@ description: Use when a project needs a local interactive decision map, a node-l
 
 ## 审计与修复
 
-1. 读取全部五份合同引用；若需要构造隔离样例，再读取 [中性示例](references/neutral-example.md)。
+1. 读取全部六份合同引用；若需要构造隔离样例，再读取 [中性示例](references/neutral-example.md)。视觉偏差按 [统一视觉设计合同](references/visual-design-contract.md) 与通用骨架核对。
 2. 先只读核对注册表、配置、台账、Markdown 标记、依赖资产、运行时所有权和测试证据，明确实际偏差再修改。
 3. 修复必须保持项目内路径、历史、revision、哈希和最后有效快照；不得用重建整个工具掩盖局部故障，不得结束未知进程。
 4. 若存在未恢复事务，先按事务日志恢复或报告外部冲突，再提供服务或开始新写入。
@@ -55,4 +56,4 @@ description: Use when a project needs a local interactive decision map, a node-l
 - 网页和 HTTP 只读正式决定；只有用户授权后的本地维护命令可以更新正式决定与 Markdown。
 - 网页只对纯文本想法提供限定路径、字段、状态和大小的本地写入。
 - 每个生成项目必须自包含，离开本 Skill 所在目录后仍能启动、维护和验收。
-- 不把现有页面、示例目录或其他项目当作模板来源；只实施本 Skill 明示的通用合同。
+- 只使用本 Skill 自带的去业务化视觉骨架，不把现有业务页面、示例目录或其他项目当作运行时模板来源。

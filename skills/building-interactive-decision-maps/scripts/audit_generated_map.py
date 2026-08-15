@@ -16,6 +16,22 @@ from typing import Any, Sequence
 D3_SHA256 = "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"
 LICENSE_SHA256 = "3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4"
 VISUAL_GROUPS = {"confirmed", "open", "superseded"}
+VISUAL_TOKENS = {
+    "--dm-canvas": "#010102",
+    "--dm-surface-1": "#0f1011",
+    "--dm-surface-2": "#141516",
+    "--dm-surface-hover": "#18191a",
+    "--dm-hairline": "#23252a",
+    "--dm-hairline-strong": "#34343a",
+    "--dm-text": "#f7f8f8",
+    "--dm-text-muted": "#d0d6e0",
+    "--dm-text-subtle": "#8a8f98",
+    "--dm-focus": "#5e6ad2",
+    "--dm-confirmed": "#27a644",
+    "--dm-open": "#d58a2a",
+    "--dm-superseded": "#8a8f98",
+}
+VISUAL_CLASSES = {"app-shell", "topbar", "summary-strip", "toolbar", "workspace", "graph-panel", "detail-panel", "legend"}
 IDEA_STATUSES = {"unread_by_ai", "read_by_ai", "processed", "withdrawn"}
 WINDOWS_USER_PATH = re.compile(r"(?i)(?:[a-z]:[\\/]+users[\\/]+|[\\/]+users[\\/]+)")
 START = re.compile(r'<!-- decision-map:start id="([^"]+)" status="([^"]+)" -->')
@@ -117,14 +133,15 @@ class Auditor:
         self.scan_targets.add(self.config_path)
         resolved = self.validate_config(config)
         if resolved is None: return self.report()
-        decisions_path, ideas_path, documents, assets, scan_paths = resolved
+        decisions_path, ideas_path, documents, assets, scan_paths, visual = resolved
         ledger = self.read_json(decisions_path, "DECISION_TREE_INVALID")
         ideas = self.read_json(ideas_path, "IDEA_CONTRACT_INVALID")
         nodes, status_groups = self.validate_ledger(ledger, config, decisions_path)
         self.validate_ideas(ideas, nodes, ideas_path)
         self.validate_markdown(documents, nodes, status_groups)
         self.validate_vendor(assets)
-        self.scan_targets.update(scan_paths)
+        self.validate_visual(visual)
+        self.scan_targets.update([*scan_paths, *visual.values()])
         self.scan_forbidden()
         return self.report()
 
@@ -132,10 +149,10 @@ class Auditor:
         errors = tuple(sorted(self.errors, key=lambda item: (item.code, item.path, item.message)))
         return AuditReport(not errors, errors)
 
-    def validate_config(self, config: dict[str, Any]) -> tuple[Path, Path, list[Path], dict[str, Path], list[Path]] | None:
+    def validate_config(self, config: dict[str, Any]) -> tuple[Path, Path, list[Path], dict[str, Path], list[Path], dict[str, Path]] | None:
         assert self.config_path is not None
         path = self.rel(self.config_path)
-        expected = {"schema_version", "map_slug", "display", "paths", "documents", "scan_paths", "statuses", "runtime", "ideas", "assets"}
+        expected = {"schema_version", "map_slug", "display", "paths", "documents", "scan_paths", "statuses", "runtime", "ideas", "assets", "visual"}
         if set(config) != expected: self.error("CONFIG_INVALID", path, "配置字段必须与稳定最小模式完全一致。")
         if config.get("schema_version") != 1 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(config.get("map_slug", ""))): self.error("CONFIG_INVALID", path, "schema_version 或 map_slug 无效。")
         display, runtime, limits = config.get("display"), config.get("runtime"), config.get("ideas")
@@ -185,7 +202,33 @@ class Auditor:
             for key in ("path", "license"):
                 target = self.configured_path(d3.get(key), f"D3 {key} 路径")
                 if target is not None: assets[key] = target
-        return (decisions, ideas, documents, assets, scan_paths) if decisions and ideas else None
+        visual: dict[str, Path] = {}
+        raw_visual = config.get("visual")
+        if not isinstance(raw_visual, dict) or set(raw_visual) != {"index", "styles", "app"}:
+            self.error("CONFIG_INVALID", path, "visual 必须声明 index、styles 与 app 三个页面文件。")
+        else:
+            expected_suffixes = {"index": ".html", "styles": ".css", "app": ".js"}
+            for key, suffix in expected_suffixes.items():
+                target = self.configured_path(raw_visual.get(key), f"visual {key} 路径")
+                if target is not None and target.is_file() and target.suffix.lower() == suffix:
+                    visual[key] = target
+                elif target is not None:
+                    self.error("CONFIG_INVALID", path, f"visual {key} 必须是存在的 {suffix} 文件。")
+        return (decisions, ideas, documents, assets, scan_paths, visual) if decisions and ideas and len(visual) == 3 else None
+
+    def validate_visual(self, visual: dict[str, Path]) -> None:
+        index = self.read_text(visual["index"], "VISUAL_CONTRACT_INVALID")
+        styles = self.read_text(visual["styles"], "VISUAL_CONTRACT_INVALID")
+        app = self.read_text(visual["app"], "VISUAL_CONTRACT_INVALID")
+        if index is None or styles is None or app is None:
+            return
+        missing_classes = [name for name in VISUAL_CLASSES if not re.search(rf'class=["\'][^"\']*\b{re.escape(name)}\b', index)]
+        missing_tokens = [name for name, value in VISUAL_TOKENS.items() if not re.search(rf'{re.escape(name)}\s*:\s*{re.escape(value)}\b', styles, re.IGNORECASE)]
+        responsive = bool(re.search(r"@media\s*\(max-width:\s*900px\)", styles))
+        rectangular_nodes = bool(re.search(r"append\([\"']rect[\"']\)", app) and "node-body" in app)
+        dark_canvas_used = "var(--dm-canvas)" in styles and "#f7f8fb" not in styles.lower()
+        if missing_classes or missing_tokens or not responsive or not rectangular_nodes or not dark_canvas_used:
+            self.error("VISUAL_CONTRACT_INVALID", self.rel(visual["styles"]), "页面必须使用统一深色变量、固定工作区骨架、矩形卡片节点和 900 px 单列断点。")
 
     @staticmethod
     def valid_time(value: Any) -> bool:

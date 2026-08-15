@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目决策图</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="title-block">
+        <p class="eyebrow">LOCAL DECISION WORKSPACE</p>
+        <h1 id="page-title">项目决策图</h1>
+      </div>
+      <div class="summary-strip" aria-label="数据概况">
+        <div class="connection-pill" id="connection-status" data-state="pending" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="connection-text">正在连接</span>
+        </div>
+        <div class="metric"><span>已确认</span><strong id="confirmed-count">—</strong></div>
+        <div class="metric"><span>待讨论</span><strong id="open-count">—</strong></div>
+      </div>
+    </header>
+
+    <nav class="toolbar" aria-label="决策图工具">
+      <label for="filter">状态</label>
+      <select id="filter">
+        <option value="all">全部</option>
+        <option value="confirmed">已确认</option>
+        <option value="open">待讨论</option>
+        <option value="superseded">已替代</option>
+      </select>
+      <span class="toolbar-divider" aria-hidden="true"></span>
+      <button id="expand-all" type="button">展开全部</button>
+      <button id="collapse-all" type="button">收起全部</button>
+      <span class="toolbar-divider" aria-hidden="true"></span>
+      <button id="zoom-in" type="button" aria-label="放大">＋</button>
+      <button id="zoom-out" type="button" aria-label="缩小">－</button>
+      <button id="reset-view" type="button">恢复视图</button>
+    </nav>
+
+    <main class="workspace">
+      <section class="graph-panel" aria-labelledby="graph-heading">
+        <h2 id="graph-heading" class="visually-hidden">决策层级图</h2>
+        <svg id="decision-map" role="tree" aria-label="可缩放的决策层级树"></svg>
+      </section>
+
+      <aside class="detail-panel" aria-labelledby="detail-heading">
+        <p class="detail-kicker">节点详情</p>
+        <h2 id="detail-heading">请选择一个节点</h2>
+        <div id="detail-content" class="detail-content">
+          <p class="empty-state">选择图中节点后，可查看正式决定和节点想法。</p>
+        </div>
+        <div class="detail-actions">
+          <button id="collapse-selected" type="button" disabled>收起／展开分支</button>
+        </div>
+
+        <section class="idea-panel" aria-labelledby="ideas-heading">
+          <div class="section-heading">
+            <h3 id="ideas-heading">节点想法</h3>
+            <span class="section-note">纯文本 · 留待 AI 读取</span>
+          </div>
+          <div id="ideas" class="idea-list"></div>
+
+          <section id="edit-box" class="idea-editor" hidden>
+            <label for="edit-draft">编辑想法</label>
+            <textarea id="edit-draft" maxlength="4000"></textarea>
+            <div class="button-row">
+              <button id="save-edit" class="primary-button" type="button">保存修改</button>
+              <button id="cancel-edit" type="button">取消</button>
+            </div>
+          </section>
+
+          <section id="delete-box" class="confirm-box" hidden>
+            <p>确认删除未读想法，或撤回已读想法？</p>
+            <div class="button-row">
+              <button id="confirm-delete" class="danger-button" type="button">确认</button>
+              <button id="cancel-delete" type="button">取消</button>
+            </div>
+          </section>
+
+          <section id="new-box" class="idea-editor">
+            <label for="draft">新建想法</label>
+            <textarea id="draft" maxlength="4000" placeholder="写下想法；保存后才进入收件箱"></textarea>
+            <button id="save" class="primary-button" type="button" disabled>保存新想法</button>
+          </section>
+          <p id="message" class="message" role="status"></p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="legend" aria-label="图例">
+      <span class="legend-item confirmed">✓ 已确认</span>
+      <span class="legend-item open">? 待讨论</span>
+      <span class="legend-item superseded">— 已替代</span>
+      <span class="legend-hint">滚轮缩放 · 拖动平移 · 选择节点查看详情</span>
+    </footer>
+  </div>
+
+  <script src="/assets/d3.v7.9.0.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
+
